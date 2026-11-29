@@ -11,9 +11,9 @@ import java.util.Properties;
  * Класс, открывающий соединение с контейнером bot-postgres.
  */
 public class DatabaseMngr {
-    private static String URL;
-    private static String USER;
-    private static String PASSWORD;
+    private final String url;
+    private final String user;
+    private final String password;
 
     /**
      * Загружает параметры подключения к базе данных из файла {@code config.properties}.
@@ -21,7 +21,7 @@ public class DatabaseMngr {
     public DatabaseMngr() {
         Properties props = new Properties();
 
-        try (InputStream input = getClass()
+        try (InputStream input = DatabaseMngr.class
                 .getClassLoader()
                 .getResourceAsStream("config.properties")) {
             if (input == null) {
@@ -29,12 +29,26 @@ public class DatabaseMngr {
             }
 
             props.load(input);
-            URL = props.getProperty("db.url");
-            USER = props.getProperty("db.user");
-            PASSWORD = props.getProperty("db.password");
+            url = requireProperty(props, "db.url");
+            user = requireProperty(props, "db.user");
+            password = requireProperty(props, "db.password");
         } catch (IOException e) {
             throw new RuntimeException("Ошибка при загрузке настроек БД из properties", e);
         }
+    }
+
+    public DatabaseMngr(Properties props) {
+        this.url = requireProperty(props, "db.url");
+        this.user = requireProperty(props, "db.user");
+        this.password = requireProperty(props, "db.password");
+    }
+
+    private String requireProperty(Properties props, String key) {
+        String value = props.getProperty(key);
+        if (value == null || value.isBlank()) {
+            throw new RuntimeException("В config.properties отсутствует ключ: " + key);
+        }
+        return value;
     }
 
     /**
@@ -43,6 +57,6 @@ public class DatabaseMngr {
      *                      неверно указаны учетные данные или сервер недоступен.
      */
     public Connection getConnection() throws SQLException {
-        return DriverManager.getConnection(URL, USER, PASSWORD);
+        return DriverManager.getConnection(url, user, password);
     }
 }
