@@ -83,9 +83,11 @@ class BotLogicTest {
     @Test
     void testHelpCommand() {
         String response = botLogic.handleMessage(CHAT_ID, "/help");
-        Assertions.assertEquals("Доступные команды:\n" +
-                "/start — Запустить бота\n" +
-                "/play — Начать игру\n" +
-                "/giveup — Сдаться и увидеть правильный порядок" ,response);
+        Assertions.assertEquals("Доступные команды:\n"
+                + "/start — Запустить бота\n"
+                + "/help — Показать список команд\n"
+                + "/play — Начать игру\n"
+                + "/giveup — Сдаться и увидеть правильный порядок\n"
+                + "/stats — Показать статистику игр", response);
     }
 }
