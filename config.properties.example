@@ -1,2 +1,5 @@
 bot.token=ТОКЕН
 bot.username=ИМЯ_БОТА
+db.url=jdbc:postgresql://localhost:5432/ИМЯ_БАЗЫ_ДАННЫХ
+db.user=ПОЛЬЗОВАТЕЛЬ_БД
+db.password=ПАРОЛЬ_БД
